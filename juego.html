@@ -1,52 +1,39 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Juego de preguntas</title>
+    <title>EcoReto - Preguntas</title>
     <link rel="stylesheet" href="estilo.css">
 </head>
+
 <body>
     <div class="container">
-        <!-- ENCABEZADO CON PUNTAJE Y NOMBRE -->
         <header>
             <div class="puntaje">
-                <img src="IMG/Trofeo.png" alt="Trofeo">
+                <img src="Trofeo.png" alt="Puntaje">
                 <span class="puntos" id="puntos">0</span>
             </div>
             <div class="jugador">
-                <span class="nombre" id="nombre"> - </span>
-                <img src="IMG/usuario.png" alt="Jugador">
+                <span class="nombre" id="nombre-encabezado"></span>
+                <img src="usuario.png" alt="Jugador">
             </div>
         </header>
 
-        <!-- SECCIÓN DEL JUEGO -->
         <main class="juego">
-            <!-- Número de pregunta -->
-            <div class="contador-pregunta">
-                <span class="num-pregunta" id="num-pregunta">1</span>
-                / <span>5</span>
-            </div>
-
-            <!-- Texto de la pregunta -->
-            <p class="pregunta" id="txt-pregunta">
-                ¿Texto de la primera pregunta?
-            </p>
-
-            <!-- Opciones de respuesta -->
-            <div class="opciones" id="opciones">
-                <button id="A" class="opcion"></button>
-                <button id="B" class="opcion"></button>
-                <button id="C" class="opcion"></button>
-                <button id="D" class="opcion"></button>
-            </div>
-
-            <!-- Botón para avanzar -->
-            <button class="btn" id="siguiente">Siguiente</button>
+            <p><span id="num-pregunta"></span> / <span id="total-preguntas"></span></p>
+            <progress id="barra"></progress>
+            <p class="pregunta" id="txt-pregunta"></p>
+            <div id="opciones"></div>
+            <p id="mensaje" aria-live="polite"></p>
+            <button class="btn" id="siguiente" disabled>Siguiente</button>
         </main>
     </div>
 
-    <!-- Script del juego -->
+    <script src="comun.js"></script>
+    <script src="preguntas.js"></script>
     <script src="juego.js"></script>
 </body>
+
 </html>

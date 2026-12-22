@@ -1,59 +1,33 @@
-// Tomamos los elementos del HTML
-const txtPuntaje = document.querySelector("#puntos");
-const nombre = document.querySelector("#nombre");
-const nombreJugador = document.querySelector("#nombre-jugador-menu");
+const partida = leerPartida()
 
-// Asignamos la info del LOCAL STORAGE
-nombre.innerHTML = localStorage.getItem("nombre") || "-";
-nombreJugador.innerHTML = localStorage.getItem("nombre") || "Jugador";
-
-// Recupero el puntaje si ya estaba jugando
-let puntajeTotal = 0;
-if (!localStorage.getItem("puntaje-total")) {
-    puntajeTotal = 0;
-    txtPuntaje.innerHTML = puntajeTotal;
+if (!partida) {
+  location.replace('index.html')
 } else {
-    puntajeTotal = parseInt(localStorage.getItem("puntaje-total"));
-    txtPuntaje.innerHTML = puntajeTotal;
+  mostrarEncabezado(partida)
+  document.querySelector('#nombre-menu').textContent = partida.nombre
+
+  const categorias = document.querySelectorAll('.categoria')
+  document.querySelector(
+    '#avance'
+  ).textContent = `Elige una categoría (${partida.jugadas.length} de ${categorias.length} completadas)`
+
+  categorias.forEach(categoria => {
+    if (partida.jugadas.includes(categoria.id)) {
+      categoria.disabled = true
+      categoria.append(etiqueta('✔ Completada'))
+    } else if (partida.progreso[categoria.id]) {
+      categoria.append(etiqueta('En curso'))
+    }
+
+    categoria.addEventListener('click', () => {
+      localStorage.setItem('categoria-actual', categoria.id)
+      location.href = 'juego.html'
+    })
+  })
 }
 
-// Recupero las categorías jugadas
-let categoriasjugadas = [];
-const categoriasjugadasLS = JSON.parse(localStorage.getItem("categorias-jugadas"));
-if (categoriasjugadasLS) {
-    categoriasjugadas = categoriasjugadasLS;
+function etiqueta (texto) {
+  const elemento = document.createElement('small')
+  elemento.textContent = texto
+  return elemento
 }
-
-// Función para agregar eventos y deshabilitar las jugadas
-function agregarEventListenerOpciones() {
-    const categorias = document.querySelectorAll(".categoria");
-
-    categorias.forEach(categoria => {
-        const idCategoria = categoria.id;
-
-        // Si ya fue jugada, deshabilito visualmente
-        if (categoriasjugadas.includes(idCategoria)) {
-            categoria.classList.add("deshabilitada");
-            categoria.classList.add("no-events");
-
-            // OPCIONAL: mostrar texto de "Jugado"
-            const jugadoTag = document.createElement("span");
-            jugadoTag.textContent = "✔ Ya jugado";
-            jugadoTag.classList.add("jugado-label");
-            categoria.appendChild(jugadoTag);
-        }
-
-        // Agrego el evento solo si no fue jugada
-        categoria.addEventListener("click", (e) => {
-            if (!categoriasjugadas.includes(idCategoria)) {
-                categoriasjugadas.push(idCategoria);
-                localStorage.setItem("categorias-jugadas", JSON.stringify(categoriasjugadas));
-            }
-
-            localStorage.setItem("categoria-actual", idCategoria);
-            location.href = "juego.html";
-        });
-    });
-}
-
-agregarEventListenerOpciones();

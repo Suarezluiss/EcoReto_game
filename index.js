@@ -1,16 +1,15 @@
-/// tomo los elementos del thml
+const campoNombre = document.querySelector('#nombre')
 
-const nombre = document.querySelector("#nombre");
-const btncomenzar = document.querySelector("#comenzar")
+document.querySelector('#formulario').addEventListener('submit', evento => {
+  evento.preventDefault()
+  const nombre = campoNombre.value.trim()
 
-/// Agrego un event listener al boton comenzar
-btncomenzar.addEventListener("click", ()=>{
-    // seteo los valores del localstorage que seran necesarios
-    localStorage.setItem("nombre", nombre.value);
-    localStorage.setItem("puntaje-total",0)
-    // elimino del local storage las categoria que ya jugo
-    localStorage.removeItem("categorias-jugadas")
+  if (!nombre) {
+    campoNombre.value = ''
+    campoNombre.reportValidity()
+    return
+  }
 
-    // lo dirijo a la parte del menu
-    location.href = "menu.html";
+  nuevaPartida(nombre)
+  location.href = 'menu.html'
 })

@@ -1,30 +1,28 @@
-// Espera a que el DOM esté completamente cargado
-document.addEventListener("DOMContentLoaded", () => {
-    const txtPuntaje = document.querySelector("#puntos");
-    const nombre = document.querySelector("#nombre");
-    const nombreJugador = document.querySelector("#nombre-jugador-final");  // Corregido el ID
-    const puntajeFinal = document.querySelector("#puntaje-final");  // Corregido el ID
-    const totalAcertadas = document.querySelector("#total-acertadas");  // Corregido el ID
-    const totalNoAcertadas = document.querySelector("#total-no-acertadas");  // Corregido el ID
+const partida = leerPartida()
 
-    const btnComenzar = document.querySelector("#btn-comenzar");
+if (!partida || !partida.respondidas) {
+  location.replace('index.html')
+} else {
+  const { nombre, aciertos, respondidas } = partida
+  const porcentaje = aciertos / respondidas
 
-    // Obtener los valores de localStorage
-    nombre.innerHTML = localStorage.getItem("nombre");  // Corregido el nombre clave
-    nombreJugador.innerHTML = localStorage.getItem("nombre");  // Asumo que se guarda el nombre en el mismo lugar
-    txtPuntaje.innerHTML = localStorage.getItem("puntaje-total");
-    puntajeFinal.innerHTML = localStorage.getItem("puntaje-total") + " Puntos";
+  mostrarEncabezado(partida)
+  document.querySelector('#nombre-final').textContent = nombre
+  document.querySelector('#puntaje-final').textContent = `${
+    aciertos * PUNTOS_POR_ACIERTO
+  } puntos`
+  document.querySelector('#total-acertadas').textContent = aciertos
+  document.querySelector('#total-incorrectas').textContent =
+    respondidas - aciertos
+  document.querySelector('#valoracion').textContent =
+    porcentaje >= 0.8
+      ? '¡Eres un guardián del planeta!'
+      : porcentaje >= 0.5
+      ? '¡Buen trabajo! Vas por buen camino.'
+      : 'Sigue aprendiendo, el planeta te necesita.'
+}
 
-    // Calcular las respuestas correctas e incorrectas
-    const correctas = parseInt(localStorage.getItem("puntaje-total")) / 100;
-    const incorrectas = 30 - correctas;
-
-    // Mostrar el puntaje final y las respuestas correctas e incorrectas
-    totalAcertadas.innerHTML = correctas;
-    totalNoAcertadas.innerHTML = incorrectas;
-
-    // Manejar el evento de reiniciar el juego
-    btnComenzar.addEventListener("click", () => {
-        location.href = "index.html";  // Redirige a la página principal
-    });
-});
+document.querySelector('#btn-comenzar').addEventListener('click', () => {
+  localStorage.removeItem(CLAVE)
+  location.href = 'index.html'
+})

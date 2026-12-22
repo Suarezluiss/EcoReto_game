@@ -1,50 +1,40 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoReto - Resultado</title>
     <link rel="stylesheet" href="estilo.css">
-    <title>Juego de preguntas</title>
 </head>
+
 <body>
     <div class="container">
         <header>
             <div class="puntaje">
-                <img src="IMG/Trofeo.png" alt="Trofeo">
+                <img src="Trofeo.png" alt="Puntaje">
                 <span class="puntos" id="puntos">0</span>
             </div>
             <div class="jugador">
-                <span class="nombre" id="nombre"> - </span>
-                <img src="IMG/usuario.png" alt="Jugador">
+                <span class="nombre" id="nombre-encabezado"></span>
+                <img src="usuario.png" alt="Jugador">
             </div>
         </header>
 
-        <!--PANTALLA FINAL-->
-
         <main class="final">
-            <h2>QUIZ FINALIZADO</h2>
-
-            <div class="medalla">
-                <img src="IMG/medalla-de-oro.png" alt="medalla-de-oro">
-                <span id="nombre-jugador-final" class="nombre">Luis</span>
-            </div>
-
-
-            <span class="puntaje-final" id="puntaje-final">10000 puntos</span>
-
-            <h2>ACERTADAS: <span class="final-score"
-            id="total-acertadas">20</span></h2>
-            <h2>INCORRECTAS: <span class="final-score"
-            id="total-no-acertadas">10</span></h2>
-
-            <button class="btn" id="btn-comenzar">Comenzar de Nuevo</button>
-
-
+            <h2>¡Reto completado!</h2>
+            <img src="medalla-de-oro.png" alt="Medalla" class="medalla">
+            <p id="nombre-final"></p>
+            <p class="puntaje-final" id="puntaje-final"></p>
+            <p id="valoracion"></p>
+            <h3>Acertadas: <span id="total-acertadas"></span></h3>
+            <h3>Incorrectas: <span id="total-incorrectas"></span></h3>
+            <button class="btn" id="btn-comenzar">Jugar de nuevo</button>
         </main>
     </div>
 
+    <script src="comun.js"></script>
     <script src="final.js"></script>
-
-
 </body>
+
 </html>
